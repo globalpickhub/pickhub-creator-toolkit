@@ -3,123 +3,454 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PickHub Creator Toolkit — Free YouTube Title, Caption & Subtitle Generator</title>
-<meta name="description" content="Free browser tool for product-video creators: generate YouTube titles, descriptions, tags, Facebook captions, pinned comments and timed SRT subtitles. No sign-up, runs 100% in your browser.">
+<title>PickHub Creator Toolkit — Free Hooks, Titles, Thumbnail Text, Posting Pack & Subtitles</title>
+<meta name="description" content="Free browser toolkit for product-video creators: 10 hooks, YouTube titles, thumbnail text, description, tags, Facebook caption, pinned comment, voiceover outline, posting checklist and timed SRT subtitles. No sign-up, 100% in your browser.">
 <style>
-:root{--navy:#0b1f3a;--gold:#d4af37;--bg:#f6f8fc;--card:#fff;--text:#16233a;--muted:#5b6b82}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(135deg,var(--navy),#173a6b);color:#fff;padding:42px 20px;text-align:center}
-header h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}header h1 span{color:var(--gold)}
-header p{margin:0 auto;max-width:720px;opacity:.92;line-height:1.55}
-main{max-width:980px;margin:24px auto 60px;padding:0 16px;display:grid;gap:20px}
-.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,31,58,.08)}
-h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:650;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cfd9e8;border-radius:10px;font:inherit;background:#fff}
-textarea{min-height:110px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.row{grid-template-columns:1fr}}
-button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;margin:16px 8px 0 0}
-button.gold{background:var(--gold);color:#1a1400}button.ghost{background:#e9eef7;color:var(--navy)}
-.out{white-space:pre-wrap;background:#0b1f3a;color:#eef3fb;border-radius:12px;padding:16px;margin-top:16px;line-height:1.55;min-height:60px;word-break:break-word}
-small{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:0 16px 36px}
+:root{--navy:#0b1f3a;--navy2:#173a6b;--gold:#d4af37;--gold2:#f2d67c;--bg:#f4f7fc;--card:#fff;--text:#16233a;--muted:#5b6b82;--line:#dbe4f2;--ok:#177245}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{background:linear-gradient(130deg,var(--navy) 20%,var(--navy2) 60%,#1d4e89);color:#fff;padding:52px 20px 40px;text-align:center;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:-40% -10% auto;height:320px;background:radial-gradient(closest-side,rgba(212,175,55,.35),transparent);pointer-events:none}
+header h1{margin:0 0 10px;font-size:clamp(30px,6vw,52px);letter-spacing:-.5px;position:relative}
+header h1 span{color:var(--gold)}
+header p{margin:0 auto;max-width:760px;opacity:.94;position:relative}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;position:relative}
+.badge{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:650}
+.badge b{color:var(--gold2)}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,31,58,.97);display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav a{color:#dbe7fa;text-decoration:none;font-size:13.5px;font-weight:650;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover{background:rgba(212,175,55,.22);color:#fff}
+main{max-width:1020px;margin:24px auto 56px;padding:0 16px;display:grid;gap:20px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(11,31,58,.09);border:1px solid #e7edf7}
+.card h2{margin:0 0 6px;font-size:22px}
+.card h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#1a1400;font-size:16px;margin-right:9px;vertical-align:-4px}
+.sub{color:var(--muted);margin:0 0 8px}
+label{display:block;font-weight:680;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #cfd9e8;border-radius:11px;font:inherit;background:#fff;color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:680px){.row,.row3{grid-template-columns:1fr}.card{padding:18px}}
+button{border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer;background:var(--navy);color:#fff;margin:16px 8px 0 0;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,31,58,.22)}
+button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1400}
+button.ghost{background:#e9eef7;color:var(--navy)}
+button.small{padding:7px 13px;font-size:13.5px;margin:0}
+.block{margin-top:18px}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.block-head h3{margin:0;font-size:16.5px}
+.out{white-space:pre-wrap;background:var(--navy);color:#eef3fb;border-radius:13px;padding:16px;margin-top:9px;line-height:1.6;min-height:56px;word-break:break-word;font-size:15px}
+.out:empty:before{content:"Press Generate and your result appears here.";opacity:.65}
+.note{background:#fdf6dd;border:1px solid #ecd98a;border-radius:12px;padding:12px 15px;margin-top:16px;font-size:14.5px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#eef3fb;border-radius:10px;padding:7px 13px;font-size:13.5px;font-weight:650}
+.stat b{color:var(--navy2)}
+.check{display:grid;gap:9px;margin-top:14px}
+.check label{display:flex;gap:11px;align-items:flex-start;margin:0;font-weight:560;background:#f7f9fd;border:1px solid var(--line);border-radius:11px;padding:11px 13px;cursor:pointer}
+.check input{width:19px;height:19px;margin-top:2px;accent-color:var(--gold);flex:none}
+.check label.done{background:#e9f6ef;border-color:#bfe3cf;color:var(--muted);text-decoration:line-through}
+.progress{height:11px;background:#e6edf7;border-radius:999px;overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#b8912a);transition:width .25s}
+footer{text-align:center;color:var(--muted);padding:0 16px 40px}
+footer a{color:var(--navy2);font-weight:650}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
 </style>
 </head>
 <body>
 <header>
 <h1>PickHub <span>Creator Toolkit</span></h1>
-<p>Free tool for product-video creators. One product name in — YouTube title, description, tags, Facebook caption, pinned comment and timed subtitles out. No sign-up. Everything runs in your browser.</p>
+<p>One product in — hooks, titles, thumbnail text, a full posting pack, a voiceover outline and timed subtitles out. Built for Shorts, Reels and product videos that people actually finish watching.</p>
+<div class="badges"><span class="badge"><b>Free</b> forever</span><span class="badge">No sign-up</span><span class="badge">Runs 100% in your browser</span><span class="badge">Nothing is uploaded</span></div>
 </header>
+<nav>
+<a href="#inputs">Your product</a><a href="#hooks">Hooks</a><a href="#titles">Titles + thumbnail</a><a href="#pack">Posting pack</a><a href="#voice">Voiceover outline</a><a href="#subs">Subtitles (.srt)</a><a href="#checklist">Checklist</a>
+</nav>
 <main>
-<section class="card">
-<h2>1. Posting pack generator</h2>
+
+<section class="card" id="inputs">
+<h2><span class="num">1</span>Your product</h2>
+<p class="sub">Fill what you know. Specific beats clever: name the real problem, the real benefit, the real person.</p>
 <div class="row">
 <div><label for="product">Product name</label><input id="product" placeholder="e.g. Rechargeable Hand Warmer"></div>
-<div><label for="benefit">Main benefit</label><input id="benefit" placeholder="e.g. warm hands for hours, anywhere"></div>
+<div><label for="problem">The problem it solves</label><input id="problem" placeholder="e.g. freezing hands on the morning commute"></div>
 </div>
 <div class="row">
-<div><label for="audience">Who is it for?</label><input id="audience" placeholder="e.g. commuters, students and office workers"></div>
-<div><label for="format">Video format</label>
-<select id="format"><option>YouTube Shorts (vertical)</option><option>YouTube video</option><option>Facebook Reel</option></select></div>
+<div><label for="benefit">Main benefit (verb phrase)</label><input id="benefit" placeholder="e.g. keep hands warm for hours, anywhere"></div>
+<div><label for="feature">One standout feature</label><input id="feature" placeholder="e.g. heats up in seconds and fits in a pocket"></div>
 </div>
-<button class="gold" id="genPack">Generate posting pack</button>
-<button class="ghost" id="copyPack">Copy all</button>
-<div class="out" id="packOut">Fill in the product name and press Generate.</div>
+<div class="row3">
+<div><label for="audience">Who is it for?</label><input id="audience" placeholder="e.g. commuters, students, office workers"></div>
+<div><label for="format">Format</label>
+<select id="format"><option>YouTube Shorts (9:16)</option><option>Facebook Reel (9:16)</option><option>YouTube video (16:9)</option><option>TikTok (9:16)</option></select></div>
+<div><label for="duration">Video length</label>
+<select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="180">3 minutes</option></select></div>
+</div>
+<button class="gold" id="genAll">Generate everything</button>
+<button class="ghost" id="preset">Load example</button>
+<button class="ghost" id="clear">Clear</button>
+<div class="note"><strong>Honest-claims rule:</strong> only promise what your video actually shows. No invented prices, ratings, savings or “tested” claims. Curiosity gets the click; honesty keeps the viewer.</div>
 </section>
 
-<section class="card">
-<h2>2. Subtitle file generator (.srt)</h2>
-<p><small>Paste your voiceover script. It is split into short 2–4 word captions with estimated timing, ready for CapCut, Premiere or YouTube.</small></p>
+<section class="card" id="hooks">
+<h2><span class="num">2</span>Hooks — first 2 seconds</h2>
+<p class="sub">Say it, show it on screen, or both. The hook must match the first shot, or viewers leave.</p>
+<div class="block"><div class="block-head"><h3>10 hook options</h3><button class="small ghost copy" data-target="hooksOut">Copy hooks</button></div>
+<div class="out" id="hooksOut"></div></div>
+</section>
+
+<section class="card" id="titles">
+<h2><span class="num">3</span>Titles + thumbnail text</h2>
+<p class="sub">Title = searchable + curious, ideally under 55 characters. Thumbnail text = 2–4 big words that add what the title does not say.</p>
+<div class="block"><div class="block-head"><h3>Title options (character count shown)</h3><button class="small ghost copy" data-target="titlesOut">Copy titles</button></div>
+<div class="out" id="titlesOut"></div></div>
+<div class="block"><div class="block-head"><h3>Thumbnail / cover text ideas</h3><button class="small ghost copy" data-target="thumbOut">Copy thumbnail text</button></div>
+<div class="out" id="thumbOut"></div></div>
+</section>
+
+<section class="card" id="pack">
+<h2><span class="num">4</span>Posting pack</h2>
+<p class="sub">Copy-paste ready for YouTube and Facebook. Replace the bracketed link with your own product link before posting.</p>
+<div class="block"><div class="block-head"><h3>YouTube description</h3><button class="small ghost copy" data-target="descOut">Copy description</button></div>
+<div class="out" id="descOut"></div></div>
+<div class="block"><div class="block-head"><h3>Tags</h3><button class="small ghost copy" data-target="tagsOut">Copy tags</button></div>
+<div class="out" id="tagsOut"></div></div>
+<div class="block"><div class="block-head"><h3>Facebook caption</h3><button class="small ghost copy" data-target="fbOut">Copy caption</button></div>
+<div class="out" id="fbOut"></div></div>
+<div class="block"><div class="block-head"><h3>Pinned comment</h3><button class="small ghost copy" data-target="pinOut">Copy pinned comment</button></div>
+<div class="out" id="pinOut"></div></div>
+<button class="gold" id="dlPack">Download full posting pack (.txt)</button>
+<button class="ghost" id="copyAll">Copy full pack</button>
+</section>
+
+<section class="card" id="voice">
+<h2><span class="num">5</span>Voiceover outline</h2>
+<p class="sub">A timed skeleton for your chosen length — hook, problem, demo, proof, close. Write one idea per line; short sentences record better.</p>
+<div class="block"><div class="block-head"><h3>Timed outline</h3><button class="small ghost copy" data-target="voiceOut">Copy outline</button></div>
+<div class="out" id="voiceOut"></div></div>
+</section>
+
+<section class="card" id="subs">
+<h2><span class="num">6</span>Subtitle file (.srt)</h2>
+<p class="sub">Paste your final voiceover script. Captions are split sentence-by-sentence into short 2–4 word lines with estimated timing — the style that keeps Shorts viewers watching. Nudge timing in your editor after import.</p>
 <label for="script">Voiceover script</label>
-<textarea id="script" placeholder="Cold hands can ruin your whole morning. This little warmer heats up in seconds..."></textarea>
-<div class="row">
-<div><label for="wpm">Speaking speed (words per minute)</label><input id="wpm" type="number" value="150" min="80" max="220"></div>
-<div><label for="words">Words per caption</label><input id="words" type="number" value="3" min="2" max="5"></div>
+<textarea id="script" placeholder="Cold hands can ruin your whole morning. This little warmer heats up in seconds, and it fits right in your pocket."></textarea>
+<div class="row3">
+<div><label for="wpm">Speaking speed (words/min)</label><input id="wpm" type="number" value="150" min="80" max="220"></div>
+<div><label for="words">Words per caption (2–5)</label><input id="words" type="number" value="3" min="2" max="5"></div>
+<div><label for="offset">Start delay (seconds)</label><input id="offset" type="number" value="0" min="0" max="10" step="0.1"></div>
 </div>
 <button class="gold" id="genSrt">Generate subtitles</button>
 <button class="ghost" id="dlSrt">Download .srt</button>
-<div class="out" id="srtOut">Your timed subtitles will appear here.</div>
+<button class="ghost copy" data-target="srtOut">Copy subtitles</button>
+<div class="stats" id="srtStats"></div>
+<div class="out" id="srtOut"></div>
+<div class="note"><strong>Subtitle style that works:</strong> large bold rounded font, white text with a thick black outline, the one key word in gold (#D4AF37), lower-middle of the frame, clear of the bottom and right buttons, gentle pop-in. Exact spelling of the narration.</div>
 </section>
-</main>
-<footer>Made by Global Pick Hub — useful finds, honest demos. Free &amp; open source (MIT).</footer>
-<script>
-const $=id=>document.getElementById(id);
-const clean=s=>s.trim().replace(/\s+/g,' ');
-function pack(){
-  const p=clean($('product').value)||'This Useful Gadget';
-  const b=clean($('benefit').value)||'makes everyday life easier';
-  const a=clean($('audience').value)||'anyone who loves smart, useful finds';
-  const tags=[p,p+' review',p+' demo','useful gadgets','amazon finds','gadget review','must have gadgets','global pick hub']
-    .map(t=>t.toLowerCase()).join(', ');
-  const hash='#'+p.replace(/[^a-z0-9 ]/gi,'').split(' ').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join('');
-  return [
-`YOUTUBE TITLES (pick one)
-1. ${p} — ${b[0].toUpperCase()+b.slice(1)}!
-2. I Wish I Knew About This ${p} Sooner
-3. ${p} Demo: Is It Worth It?`,``,
-`YOUTUBE DESCRIPTION
-Meet the ${p} — made to help you ${b}. Perfect for ${a}.
 
-In this video you will see how it works, up close, in real everyday use.
+<section class="card" id="checklist">
+<h2><span class="num">7</span>Posting checklist</h2>
+<p class="sub">Tick each step before you hit publish. Progress is saved only on this page.</p>
+<div class="progress"><i id="bar"></i></div>
+<div class="stats"><span class="stat" id="checkStat"><b>0 / 0</b> done</span></div>
+<div class="check" id="checkList"></div>
+<button class="ghost" id="resetCheck">Reset checklist</button>
+</section>
+
+</main>
+<footer>Made by <a href="https://github.com/globalpickhub">Global Pick Hub</a> — useful finds, honest demos. Free &amp; open source (MIT).<br>
+Want ready-made template packs? Visit the <a href="https://globalpickhub.github.io/template-store/">Global Pick Hub Template Store</a>.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clean=s=>(s||"").trim().replace(/\s+/g," ");
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const stripDot=s=>s.replace(/[.\s]+$/,"");
+
+function inputs(){
+  return {
+    p:clean($("product").value)||"This Useful Gadget",
+    problem:stripDot(clean($("problem").value))||"the same small annoyance every single day",
+    benefit:stripDot(clean($("benefit").value))||"make everyday life easier",
+    feature:stripDot(clean($("feature").value))||"simple, compact and ready in seconds",
+    audience:stripDot(clean($("audience").value))||"anyone who loves smart, useful finds",
+    format:$("format").value,
+    dur:+$("duration").value||30
+  };
+}
+function hashtag(p){
+  const h=p.replace(/[^a-z0-9 ]/gi,"").split(" ").filter(Boolean)
+    .map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+  return h?"#"+h:"#UsefulFinds";
+}
+
+function hooks(v){
+  return [
+    `Stop scrolling — ${v.problem}? Watch this.`,
+    `I wish I knew about this ${v.p} sooner.`,
+    `Nobody talks about this fix for ${v.problem}.`,
+    `Watch what happens in the first 5 seconds.`,
+    `This tiny ${v.p} does one job really well.`,
+    `${cap(v.audience.split(",")[0])} — this one is for you.`,
+    `The old way vs. this way. Look at the difference.`,
+    `It ${v.feature}. That is the whole trick.`,
+    `Three seconds in, you will see why it works.`,
+    `Would you use this every day? Decide by the end.`
+  ];
+}
+function titles(v){
+  const list=[
+    `${v.p} — ${cap(v.benefit)}`,
+    `I Wish I Knew About This ${v.p} Sooner`,
+    `${v.p} Demo: See It Work Up Close`,
+    `Fix ${cap(v.problem)} With This?`,
+    `This ${v.p} ${cap(v.feature)}`,
+    `${v.p} for ${cap(v.audience.split(",")[0])}`,
+    `Small Gadget, Big Difference: ${v.p}`,
+    `Is This ${v.p} Worth It? Honest Look`
+  ];
+  return list.map((t,i)=>`${i+1}. ${t}  (${t.length} chars)`).join("\n");
+}
+function thumbs(v){
+  const first=v.p.split(" ").slice(-2).join(" ").toUpperCase();
+  return [
+    "WATCH THIS","SO EASY","IT WORKS","NO MORE STRUGGLE",
+    "5-SECOND FIX",first,"GAME CHANGER?","TRY THIS"
+  ].map((t,i)=>`${i+1}. ${t}`).join("\n")
+   +"\n\nRules: 2-4 words, huge bold letters, one gold word, product big in frame, readable at thumbnail size.";
+}
+function description(v){
+  return `Meet the ${v.p} — made to ${v.benefit}.
+
+If ${v.problem} sounds familiar, watch how this works up close: it ${v.feature}.
+
+In this video:
+- The problem, in real life
+- How the ${v.p} works, step by step
+- Who it is best for: ${v.audience}
+
+Get yours here: [paste your product link]
 
 Subscribe to Global Pick Hub for more useful finds.
 
-#Shorts ${hash} #UsefulGadgets #GadgetReview`,``,
-`TAGS
-${tags}`,``,
-`FACEBOOK CAPTION
-${p} 👀 ${b[0].toUpperCase()+b.slice(1)} — would you use this every day? Tell us in the comments 👇
-${hash} #UsefulFinds #GlobalPickHub`,``,
-`PINNED COMMENT
-Would you try the ${p}? Comment YES or NO 👇 New useful finds every week on Global Pick Hub.`
-  ].join('\n');
+#Shorts ${hashtag(v.p)} #UsefulGadgets #GadgetDemo #GlobalPickHub`;
 }
-$('genPack').onclick=()=>{$('packOut').textContent=pack()};
-$('copyPack').onclick=async()=>{await navigator.clipboard.writeText($('packOut').textContent);$('copyPack').textContent='Copied ✓';setTimeout(()=>$('copyPack').textContent='Copy all',1500)};
+function tags(v){
+  const base=[v.p,v.p+" demo",v.p+" review","how to "+v.benefit,
+    "useful gadgets","smart gadgets","gadget demo","must have gadgets",
+    "amazon finds","problem solver","global pick hub","shorts"];
+  return [...new Set(base.map(t=>t.toLowerCase()))].join(", ");
+}
+function fbCaption(v){
+  return `${v.p} — ${cap(v.benefit)}.
 
+${cap(v.problem)}? Watch it work up close, then tell us: would you use this every day?
+
+Follow Global Pick Hub for more useful finds.
+${hashtag(v.p)} #UsefulFinds #GlobalPickHub #GadgetDemo`;
+}
+function pinned(v){
+  return `Would you try the ${v.p}? Comment YES or NO — and tell us what problem you want solved next. New useful finds every week on Global Pick Hub.`;
+}
+function voiceOutline(v){
+  const d=v.dur, t=s=>Math.round(s)+"s";
+  const seg=[
+    [0,.10,"HOOK",`Open on the problem: "${cap(v.problem)}?" Show the ${v.p} in hand immediately.`],
+    [.10,.25,"PROBLEM","One relatable line about the old, annoying way. Keep it visual."],
+    [.25,.60,"DEMO",`Show it working: it ${v.feature}. Close-ups, real hands, natural sound.`],
+    [.60,.85,"PROOF + WHO",`Show the result clearly. Say who it helps: ${v.audience}. Only claim what is on screen.`],
+    [.85,1,"CLOSE","One-line recap of the benefit, then: Subscribe to Global Pick Hub for more useful finds."]
+  ];
+  const words=Math.round(d*2.5);
+  return `Target: ${d} seconds, about ${words} spoken words at a calm pace.\n\n`
+    + seg.map(([a,b,name,note])=>`${t(a*d)}-${t(b*d)}  ${name}\n  ${note}`).join("\n\n")
+    +`\n\nWrite short sentences. Pause briefly (under 1 second) at each scene change.`;
+}
+
+let generated=null;
+function generate(){
+  const v=inputs();
+  generated={
+    hooks:hooks(v).map((h,i)=>`${i+1}. ${h}`).join("\n"),
+    titles:titles(v), thumb:thumbs(v), desc:description(v),
+    tags:tags(v), fb:fbCaption(v), pin:pinned(v), voice:voiceOutline(v), v
+  };
+  $("hooksOut").textContent=generated.hooks;
+  $("titlesOut").textContent=generated.titles;
+  $("thumbOut").textContent=generated.thumb;
+  $("descOut").textContent=generated.desc;
+  $("tagsOut").textContent=generated.tags;
+  $("fbOut").textContent=generated.fb;
+  $("pinOut").textContent=generated.pin;
+  $("voiceOut").textContent=generated.voice;
+  return generated;
+}
+function fullPack(){
+  const g=generated||generate(), v=g.v;
+  return `GLOBAL PICK HUB — POSTING PACK
+Product: ${v.p}
+Format: ${v.format} | Length: ${v.dur} seconds
+
+HOOKS (pick one)
+${g.hooks}
+
+TITLES (pick one)
+${g.titles}
+
+THUMBNAIL / COVER TEXT
+${g.thumb}
+
+YOUTUBE DESCRIPTION
+${g.desc}
+
+TAGS
+${g.tags}
+
+FACEBOOK CAPTION
+${g.fb}
+
+PINNED COMMENT
+${g.pin}
+
+VOICEOVER OUTLINE
+${g.voice}
+
+POSTING CHECKLIST
+${CHECK_ITEMS.map(i=>"[ ] "+i).join("\n")}
+`;
+}
+
+/* ---------- subtitles ---------- */
 function stamp(sec){
-  const ms=Math.round((sec%1)*1000),s=Math.floor(sec)%60,m=Math.floor(sec/60)%60,h=Math.floor(sec/3600);
-  const p=(n,l=2)=>String(n).padStart(l,'0');
-  return `${p(h)}:${p(m)}:${p(s)},${p(ms,3)}`;
+  sec=Math.max(0,sec);
+  const ms=Math.round((sec%1)*1000),s=Math.floor(sec)%60,
+        m=Math.floor(sec/60)%60,h=Math.floor(sec/3600);
+  const p=(n,l)=>String(n).padStart(l||2,"0");
+  return p(h)+":"+p(m)+":"+p(s)+","+p(ms,3);
 }
-function srt(){
-  const words=clean($('script').value).split(' ').filter(Boolean);
-  if(!words.length)return 'Paste a script first.';
-  const per=Math.min(5,Math.max(2,+$('words').value||3));
-  const wps=(+$('wpm').value||150)/60;
-  let t=0,out=[];
-  for(let i=0;i<words.length;i+=per){
-    const chunk=words.slice(i,i+per),dur=Math.max(.7,chunk.length/wps);
-    out.push(`${out.length+1}\n${stamp(t)} --> ${stamp(t+dur)}\n${chunk.join(' ')}`);
-    t+=dur+0.08;
+function buildSrt(){
+  const raw=clean($("script").value);
+  if(!raw)return{error:"Paste your voiceover script first."};
+  const per=Math.min(5,Math.max(2,parseInt($("words").value,10)||3));
+  const wpm=Math.min(220,Math.max(80,parseFloat($("wpm").value)||150));
+  const wps=wpm/60;
+  let t=Math.max(0,parseFloat($("offset").value)||0);
+  const sentences=raw.match(/[^.!?]+[.!?]*\s*/g)||[raw];
+  const cues=[];let wordCount=0;
+  sentences.forEach(sent=>{
+    const words=clean(sent).split(" ").filter(Boolean);
+    wordCount+=words.length;
+    for(let i=0;i<words.length;i+=per){
+      const chunk=words.slice(i,i+per);
+      const dur=Math.max(0.8,chunk.length/wps);
+      cues.push({start:t,end:t+dur,text:chunk.join(" ")});
+      t+=dur+0.08;
+    }
+    t+=0.14; /* breath between sentences */
+  });
+  const text=cues.map((c,i)=>(i+1)+"\n"+stamp(c.start)+" --> "+stamp(c.end)+"\n"+c.text).join("\n\n");
+  return{text,cues: cues.length,words:wordCount,seconds:t};
+}
+function renderSrt(){
+  const r=buildSrt();
+  if(r.error){$("srtOut").textContent=r.error;$("srtStats").innerHTML="";return null;}
+  $("srtOut").textContent=r.text;
+  $("srtStats").innerHTML=
+    `<span class="stat"><b>${r.cues}</b> captions</span>`+
+    `<span class="stat"><b>${r.words}</b> words</span>`+
+    `<span class="stat">about <b>${Math.round(r.seconds)}s</b> of voice</span>`;
+  return r;
+}
+
+/* ---------- checklist ---------- */
+const CHECK_ITEMS=[
+  "Hook lands in the first 2 seconds and matches the first shot",
+  "Product is big, clear and the same in every scene",
+  "Animated subtitles on, 2-4 words at a time, key word highlighted",
+  "Voice is clear and louder than the music; motion sounds included",
+  "Title under ~55 characters, searchable + curious",
+  "Thumbnail/cover text: 2-4 huge words, readable small",
+  "Description has the product link and hashtags",
+  "Tags and Facebook caption pasted; pinned comment ready",
+  "No invented prices, ratings or tested claims",
+  "End line: Subscribe to Global Pick Hub for more useful finds",
+  "Posted, then reply to the first comments within the hour"
+];
+function renderChecklist(){
+  $("checkList").innerHTML=CHECK_ITEMS.map((item,i)=>
+    `<label><input type="checkbox" data-i="${i}"><span>${item}</span></label>`).join("");
+  document.querySelectorAll("#checkList input").forEach(box=>{
+    box.addEventListener("change",updateChecklist);
+  });
+  updateChecklist();
+}
+function updateChecklist(){
+  const boxes=[...document.querySelectorAll("#checkList input")];
+  const done=boxes.filter(b=>b.checked).length;
+  boxes.forEach(b=>b.closest("label").classList.toggle("done",b.checked));
+  $("bar").style.width=(boxes.length?done/boxes.length*100:0)+"%";
+  $("checkStat").innerHTML=`<b>${done} / ${boxes.length}</b> done`+(done===boxes.length&&done?" — ready to post":"");
+}
+
+/* ---------- copy + download ---------- */
+async function copyText(text,btn){
+  const old=btn?btn.textContent:"";
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    document.execCommand("copy");ta.remove();
   }
-  return out.join('\n\n');
+  if(btn){btn.textContent="Copied ✓";setTimeout(()=>btn.textContent=old,1400);}
 }
-$('genSrt').onclick=()=>{$('srtOut').textContent=srt()};
-$('dlSrt').onclick=()=>{
-  const text=srt();$('srtOut').textContent=text;
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
-  a.download='subtitles.srt';a.click();URL.revokeObjectURL(a.href);
-};
+function download(name,text){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+}
+
+/* ---------- wiring ---------- */
+$("genAll").addEventListener("click",()=>{generate();renderSrt();});
+$("preset").addEventListener("click",()=>{
+  $("product").value="Rechargeable Hand Warmer";
+  $("problem").value="freezing hands on the morning commute";
+  $("benefit").value="keep your hands warm for hours, anywhere";
+  $("feature").value="heats up in seconds and fits right in your pocket";
+  $("audience").value="commuters, students and office workers";
+  $("format").selectedIndex=0;$("duration").value="30";
+  $("script").value="Cold hands can ruin your whole morning. This little warmer heats up in seconds, and it fits right in your pocket. One charge keeps your hands warm for hours, on the bus, at your desk, anywhere. Small gadget, big comfort. Subscribe to Global Pick Hub for more useful finds.";
+  generate();renderSrt();
+});
+$("clear").addEventListener("click",()=>{
+  ["product","problem","benefit","feature","audience","script"].forEach(id=>$(id).value="");
+  generated=null;
+  ["hooksOut","titlesOut","thumbOut","descOut","tagsOut","fbOut","pinOut","voiceOut","srtOut"]
+    .forEach(id=>$(id).textContent="");
+  $("srtStats").innerHTML="";
+});
+document.querySelectorAll(".copy").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    if(btn.dataset.target==="srtOut")renderSrt();
+    copyText($(btn.dataset.target).textContent,btn);
+  });
+});
+$("copyAll").addEventListener("click",e=>copyText(fullPack(),e.currentTarget));
+$("dlPack").addEventListener("click",()=>{
+  const v=inputs();
+  const slug=v.p.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"posting-pack";
+  download(slug+"-posting-pack.txt",fullPack());
+});
+$("genSrt").addEventListener("click",renderSrt);
+$("dlSrt").addEventListener("click",()=>{
+  const r=renderSrt();if(r)download("subtitles.srt",r.text);
+});
+$("resetCheck").addEventListener("click",renderChecklist);
+["product","problem","benefit","feature","audience","format","duration"]
+  .forEach(id=>$(id).addEventListener("input",()=>{if(generated)generate();}));
+
+renderChecklist();
+generate();
 </script>
 </body>
 </html>
