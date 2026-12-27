@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PickHub Creator Toolkit — Free YouTube Title, Caption & Subtitle Generator</title>
+<meta name="description" content="Free browser tool for product-video creators: generate YouTube titles, descriptions, tags, Facebook captions, pinned comments and timed SRT subtitles. No sign-up, runs 100% in your browser.">
+<style>
+:root{--navy:#0b1f3a;--gold:#d4af37;--bg:#f6f8fc;--card:#fff;--text:#16233a;--muted:#5b6b82}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--navy),#173a6b);color:#fff;padding:42px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}header h1 span{color:var(--gold)}
+header p{margin:0 auto;max-width:720px;opacity:.92;line-height:1.55}
+main{max-width:980px;margin:24px auto 60px;padding:0 16px;display:grid;gap:20px}
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,31,58,.08)}
+h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:650;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cfd9e8;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;margin:16px 8px 0 0}
+button.gold{background:var(--gold);color:#1a1400}button.ghost{background:#e9eef7;color:var(--navy)}
+.out{white-space:pre-wrap;background:#0b1f3a;color:#eef3fb;border-radius:12px;padding:16px;margin-top:16px;line-height:1.55;min-height:60px;word-break:break-word}
+small{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:0 16px 36px}
+</style>
+</head>
+<body>
+<header>
+<h1>PickHub <span>Creator Toolkit</span></h1>
+<p>Free tool for product-video creators. One product name in — YouTube title, description, tags, Facebook caption, pinned comment and timed subtitles out. No sign-up. Everything runs in your browser.</p>
+</header>
+<main>
+<section class="card">
+<h2>1. Posting pack generator</h2>
+<div class="row">
+<div><label for="product">Product name</label><input id="product" placeholder="e.g. Rechargeable Hand Warmer"></div>
+<div><label for="benefit">Main benefit</label><input id="benefit" placeholder="e.g. warm hands for hours, anywhere"></div>
+</div>
+<div class="row">
+<div><label for="audience">Who is it for?</label><input id="audience" placeholder="e.g. commuters, students and office workers"></div>
+<div><label for="format">Video format</label>
+<select id="format"><option>YouTube Shorts (vertical)</option><option>YouTube video</option><option>Facebook Reel</option></select></div>
+</div>
+<button class="gold" id="genPack">Generate posting pack</button>
+<button class="ghost" id="copyPack">Copy all</button>
+<div class="out" id="packOut">Fill in the product name and press Generate.</div>
+</section>
+
+<section class="card">
+<h2>2. Subtitle file generator (.srt)</h2>
+<p><small>Paste your voiceover script. It is split into short 2–4 word captions with estimated timing, ready for CapCut, Premiere or YouTube.</small></p>
+<label for="script">Voiceover script</label>
+<textarea id="script" placeholder="Cold hands can ruin your whole morning. This little warmer heats up in seconds..."></textarea>
+<div class="row">
+<div><label for="wpm">Speaking speed (words per minute)</label><input id="wpm" type="number" value="150" min="80" max="220"></div>
+<div><label for="words">Words per caption</label><input id="words" type="number" value="3" min="2" max="5"></div>
+</div>
+<button class="gold" id="genSrt">Generate subtitles</button>
+<button class="ghost" id="dlSrt">Download .srt</button>
+<div class="out" id="srtOut">Your timed subtitles will appear here.</div>
+</section>
+</main>
+<footer>Made by Global Pick Hub — useful finds, honest demos. Free &amp; open source (MIT).</footer>
+<script>
+const $=id=>document.getElementById(id);
+const clean=s=>s.trim().replace(/\s+/g,' ');
+function pack(){
+  const p=clean($('product').value)||'This Useful Gadget';
+  const b=clean($('benefit').value)||'makes everyday life easier';
+  const a=clean($('audience').value)||'anyone who loves smart, useful finds';
+  const tags=[p,p+' review',p+' demo','useful gadgets','amazon finds','gadget review','must have gadgets','global pick hub']
+    .map(t=>t.toLowerCase()).join(', ');
+  const hash='#'+p.replace(/[^a-z0-9 ]/gi,'').split(' ').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join('');
+  return [
+`YOUTUBE TITLES (pick one)
+1. ${p} — ${b[0].toUpperCase()+b.slice(1)}!
+2. I Wish I Knew About This ${p} Sooner
+3. ${p} Demo: Is It Worth It?`,``,
+`YOUTUBE DESCRIPTION
+Meet the ${p} — made to help you ${b}. Perfect for ${a}.
+
+In this video you will see how it works, up close, in real everyday use.
+
+Subscribe to Global Pick Hub for more useful finds.
+
+#Shorts ${hash} #UsefulGadgets #GadgetReview`,``,
+`TAGS
+${tags}`,``,
+`FACEBOOK CAPTION
+${p} 👀 ${b[0].toUpperCase()+b.slice(1)} — would you use this every day? Tell us in the comments 👇
+${hash} #UsefulFinds #GlobalPickHub`,``,
+`PINNED COMMENT
+Would you try the ${p}? Comment YES or NO 👇 New useful finds every week on Global Pick Hub.`
+  ].join('\n');
+}
+$('genPack').onclick=()=>{$('packOut').textContent=pack()};
+$('copyPack').onclick=async()=>{await navigator.clipboard.writeText($('packOut').textContent);$('copyPack').textContent='Copied ✓';setTimeout(()=>$('copyPack').textContent='Copy all',1500)};
+
+function stamp(sec){
+  const ms=Math.round((sec%1)*1000),s=Math.floor(sec)%60,m=Math.floor(sec/60)%60,h=Math.floor(sec/3600);
+  const p=(n,l=2)=>String(n).padStart(l,'0');
+  return `${p(h)}:${p(m)}:${p(s)},${p(ms,3)}`;
+}
+function srt(){
+  const words=clean($('script').value).split(' ').filter(Boolean);
+  if(!words.length)return 'Paste a script first.';
+  const per=Math.min(5,Math.max(2,+$('words').value||3));
+  const wps=(+$('wpm').value||150)/60;
+  let t=0,out=[];
+  for(let i=0;i<words.length;i+=per){
+    const chunk=words.slice(i,i+per),dur=Math.max(.7,chunk.length/wps);
+    out.push(`${out.length+1}\n${stamp(t)} --> ${stamp(t+dur)}\n${chunk.join(' ')}`);
+    t+=dur+0.08;
+  }
+  return out.join('\n\n');
+}
+$('genSrt').onclick=()=>{$('srtOut').textContent=srt()};
+$('dlSrt').onclick=()=>{
+  const text=srt();$('srtOut').textContent=text;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  a.download='subtitles.srt';a.click();URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>
